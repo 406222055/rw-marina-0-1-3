@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rw-marina 游轮游艇泊位预约与维护系统</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">RW</span>
+          <div>
+            <strong>泊位运营台</strong>
+            <small>预约与维护</small>
+          </div>
+        </div>
+        <nav>
+          <a href="#berths">泊位</a>
+          <a href="#reservations">预约</a>
+          <a href="#maintenance">维护</a>
+        </nav>
+        <div class="notice">
+          <span>开放权限</span>
+          <p>当前演示不启用登录和角色拦截，所有操作入口直接开放。</p>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <h1>游轮/游艇泊位预约与维护系统</h1>
+            <p>查看泊位占用，登记靠泊预约，跟进维修工单。</p>
+          </div>
+          <button id="refreshBtn" class="icon-button" title="刷新数据">↻</button>
+        </header>
+
+        <section class="metrics" aria-label="运营指标">
+          <div>
+            <span>泊位总数</span>
+            <strong id="berthTotal">0</strong>
+          </div>
+          <div>
+            <span>可预约</span>
+            <strong id="available">0</strong>
+          </div>
+          <div>
+            <span>待审批预约</span>
+            <strong id="pendingReservations">0</strong>
+          </div>
+          <div>
+            <span>未完成维护</span>
+            <strong id="activeMaintenance">0</strong>
+          </div>
+        </section>
+
+        <section id="berths" class="section">
+          <div class="section-title">
+            <h2>泊位看板</h2>
+            <span id="berthHint"></span>
+          </div>
+          <div id="berthGrid" class="berth-grid"></div>
+        </section>
+
+        <section class="workbench">
+          <form id="reservationForm" class="panel">
+            <div class="panel-head">
+              <h2>新增预约</h2>
+              <span>提交后进入待审批</span>
+            </div>
+            <div class="form-grid">
+              <label>
+                泊位
+                <select name="berthId" required></select>
+              </label>
+              <label>
+                船舶名称
+                <input name="vesselName" placeholder="例如 海风假日" required />
+              </label>
+              <label>
+                船舶类型
+                <select name="vesselType" required>
+                  <option value="游艇">游艇</option>
+                  <option value="游轮">游轮</option>
+                  <option value="帆船">帆船</option>
+                </select>
+              </label>
+              <label>
+                联系人
+                <input name="ownerName" placeholder="船东或代理人" required />
+              </label>
+              <label>
+                电话
+                <input name="phone" placeholder="手机号" required />
+              </label>
+              <label>
+                到港日期
+                <input name="startDate" type="date" required />
+              </label>
+              <label>
+                离港日期
+                <input name="endDate" type="date" required />
+              </label>
+              <label class="wide">
+                服务需求
+                <textarea name="serviceNeeds" placeholder="补水、岸电、垃圾清运、夜间引导等"></textarea>
+              </label>
+            </div>
+            <button class="primary" type="submit">提交预约</button>
+          </form>
+
+          <form id="maintenanceForm" class="panel">
+            <div class="panel-head">
+              <h2>新增维护单</h2>
+              <span>提交后泊位进入维护态</span>
+            </div>
+            <div class="form-grid">
+              <label>
+                泊位
+                <select name="berthId" required></select>
+              </label>
+              <label>
+                级别
+                <select name="level" required>
+                  <option value="normal">普通</option>
+                  <option value="important">重要</option>
+                  <option value="urgent">紧急</option>
+                </select>
+              </label>
+              <label>
+                报修标题
+                <input name="title" placeholder="例如 缆桩松动" required />
+              </label>
+              <label>
+                上报人
+                <input name="reporter" placeholder="巡检员或客服" required />
+              </label>
+              <label>
+                处理人
+                <input name="handler" placeholder="维修小组" />
+              </label>
+              <label class="wide">
+                问题描述
+                <textarea name="description" placeholder="说明故障位置、现象和影响" required></textarea>
+              </label>
+            </div>
+            <button class="primary" type="submit">提交维护单</button>
+          </form>
+        </section>
+
+        <section id="reservations" class="section two-column">
+          <div>
+            <div class="section-title">
+              <h2>预约记录</h2>
+              <span>审批、驳回或取消</span>
+            </div>
+            <div id="reservationList" class="list"></div>
+          </div>
+          <div id="maintenance">
+            <div class="section-title">
+              <h2>维护工单</h2>
+              <span>报修、处理中、完成</span>
+            </div>
+            <div id="maintenanceList" class="list"></div>
+          </div>
+        </section>
+
+        <div id="toast" class="toast" role="status"></div>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
