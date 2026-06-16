@@ -7,7 +7,31 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="app">
+    <div id="loginOverlay" class="login-overlay">
+      <div class="login-box">
+        <div class="login-brand">
+          <span class="brand-mark">RW</span>
+          <div>
+            <strong>泊位运营台</strong>
+            <small>请登录以继续</small>
+          </div>
+        </div>
+        <form id="loginForm" class="login-form">
+          <label>
+            用户名
+            <input name="username" placeholder="admin 或 worker" required autocomplete="username" />
+          </label>
+          <label>
+            密码
+            <input name="password" type="password" placeholder="admin123 或 worker123" required autocomplete="current-password" />
+          </label>
+          <button class="primary" type="submit">登 录</button>
+          <p class="login-hint">管理员：admin / admin123 &nbsp;|&nbsp; 工作人员：worker / worker123</p>
+        </form>
+      </div>
+    </div>
+
+    <div id="appRoot" class="app hidden">
       <aside class="sidebar">
         <div class="brand">
           <span class="brand-mark">RW</span>
@@ -21,9 +45,15 @@
           <a href="#reservations">预约</a>
           <a href="#maintenance">维护</a>
         </nav>
-        <div class="notice">
-          <span>开放权限</span>
-          <p>当前演示不启用登录和角色拦截，所有操作入口直接开放。</p>
+        <div class="user-panel">
+          <div class="user-info">
+            <span class="user-avatar" id="userAvatar">U</span>
+            <div>
+              <strong id="userName">--</strong>
+              <small id="userRole">--</small>
+            </div>
+          </div>
+          <button id="logoutBtn" class="logout-btn">退出登录</button>
         </div>
       </aside>
 
@@ -110,7 +140,7 @@
             <button class="primary" type="submit">提交预约</button>
           </form>
 
-          <form id="maintenanceForm" class="panel">
+          <form id="maintenanceForm" class="panel admin-only">
             <div class="panel-head">
               <h2>新增维护单</h2>
               <span>提交后泊位进入维护态</span>
@@ -168,6 +198,56 @@
 
         <div id="toast" class="toast" role="status"></div>
       </main>
+    </div>
+
+    <div id="editBerthModal" class="modal hidden">
+      <div class="modal-mask"></div>
+      <div class="modal-content">
+        <div class="modal-head">
+          <h3>编辑泊位信息</h3>
+          <button class="icon-button modal-close" data-close>×</button>
+        </div>
+        <form id="editBerthForm" class="modal-body">
+          <input type="hidden" name="id" />
+          <div class="form-grid">
+            <label>
+              泊位名称
+              <input name="name" required />
+            </label>
+            <label>
+              所属区域
+              <input name="zone" required />
+            </label>
+            <label>
+              限长（米）
+              <input name="lengthLimit" type="number" min="1" required />
+            </label>
+            <label>
+              水深（米）
+              <input name="depth" type="number" min="0.1" step="0.1" required />
+            </label>
+            <label>
+              岸电规格
+              <input name="power" required />
+            </label>
+            <label>
+              供水
+              <select name="water">
+                <option value="true">可用</option>
+                <option value="false">不可用</option>
+              </select>
+            </label>
+            <label class="wide">
+              备注
+              <textarea name="remark" placeholder="泊位说明、注意事项等"></textarea>
+            </label>
+          </div>
+          <div class="modal-foot">
+            <button type="button" class="small-action secondary" data-close>取消</button>
+            <button type="submit" class="primary small-primary">保存修改</button>
+          </div>
+        </form>
+      </div>
     </div>
 
     <script src="./app.js"></script>

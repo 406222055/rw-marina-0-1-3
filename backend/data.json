@@ -1,4 +1,24 @@
 {
+  "users": [
+    {
+      "id": "U-001",
+      "username": "admin",
+      "name": "系统管理员",
+      "role": "admin",
+      "salt": "8af19af45c206694e5dbde0db9942931",
+      "passwordHash": "004dd3f9363c097892a0fe06580b334896b6031a3a50ea06510e344a225830f6d2e7ce8a02649075952942f2ee441d9ecf9a038c00d12a3279f86a763c6104bb",
+      "createdAt": "2026-06-16T10:32:07.377Z"
+    },
+    {
+      "id": "U-002",
+      "username": "worker",
+      "name": "张工",
+      "role": "worker",
+      "salt": "f33de10d64205664ed58db64b1391e4a",
+      "passwordHash": "58a3b20449609df707c3778271a4dc1c31b35325183fe5a5df4a521bc963eb2cf4721a5e3b89abd561f80cc2a3163f315c2abc042f48a20d043e669eeab5c5d0",
+      "createdAt": "2026-06-16T10:32:07.377Z"
+    }
+  ],
   "berths": [
     {
       "id": "B-101",
@@ -8,8 +28,8 @@
       "depth": 6.5,
       "power": "220V/380V",
       "water": true,
-      "status": "available",
-      "remark": "靠近服务大厅，适合中型游艇"
+      "status": "maintenance",
+      "remark": "已更新备注测试"
     },
     {
       "id": "B-102",
@@ -68,9 +88,22 @@
       "phone": "13900000002",
       "startDate": "2026-06-20",
       "endDate": "2026-06-21",
-      "status": "pending",
+      "status": "approved",
       "serviceNeeds": "需要夜间引导",
       "createdAt": "2026-06-16T02:00:00.000Z"
+    },
+    {
+      "id": "R-1003",
+      "berthId": "B-102",
+      "vesselName": "测试号",
+      "vesselType": "游艇",
+      "ownerName": "测试员",
+      "phone": "13800000000",
+      "startDate": "2026-08-01",
+      "endDate": "2026-08-05",
+      "status": "pending",
+      "serviceNeeds": "",
+      "createdAt": "2026-06-16T10:36:36.422Z"
     }
   ],
   "maintenanceOrders": [
@@ -85,6 +118,30 @@
       "handler": "维修一组",
       "createdAt": "2026-06-15T14:20:00.000Z",
       "updatedAt": "2026-06-16T01:10:00.000Z"
+    },
+    {
+      "id": "M-2002",
+      "berthId": "B-101",
+      "title": "????",
+      "level": "normal",
+      "reporter": "???",
+      "status": "reported",
+      "description": "??????????",
+      "handler": "",
+      "createdAt": "2026-06-16T10:32:31.440Z",
+      "updatedAt": "2026-06-16T10:32:31.440Z"
+    },
+    {
+      "id": "M-2003",
+      "berthId": "B-101",
+      "title": "岸电测试",
+      "level": "normal",
+      "reporter": "管理员",
+      "status": "reported",
+      "description": "测试创建",
+      "handler": "",
+      "createdAt": "2026-06-16T10:36:36.430Z",
+      "updatedAt": "2026-06-16T10:36:36.430Z"
     }
   ]
 }
